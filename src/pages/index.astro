@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Panel from "../components/Panel.astro";
+import { visualJournalistProjects, fullStackProjects } from "../data/projects";
+
+const vjBio = `I've spent the last decade building visual and interactive journalism at the
+<em>Los Angeles Times</em> and <em>The Washington Post</em> — 3-D maps, satellite imagery
+analysis, data-driven graphics, and immersive scrollytelling experiences.`;
+
+const fsBio = `Data journalism requires a broad set of skills. I've worked my way to proficiency with all the tools you need to run a news app - servers, databases, data analysis and visualization, front-end development`;
+---
+
+<Layout title="fox.computer">
+  <header class="site-header">
+    <h1>fox.computer</h1>
+    <p>
+      I'm Joe Fox, a developer and journalist. <a href="https://bsky.app/profile/fox.computer">@fox.computer</a>
+    </p>
+  </header>
+
+  <nav class="mobile-toggle" role="tablist" aria-label="Switch panel">
+    <button class="mobile-toggle__btn mobile-toggle__btn--active" data-panel="left" role="tab" aria-selected="true">Full-Stack Developer</button>
+    <button class="mobile-toggle__btn" data-panel="right" role="tab" aria-selected="false">Visual Journalist</button>
+  </nav>
+
+  <div class="split-container">
+    <Panel
+      title="Full-Stack Developer"
+      side="left"
+      projects={fullStackProjects}
+      bio={fsBio}
+    />
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <Panel
+      title="Visual Journalist"
+      side="right"
+      projects={visualJournalistProjects}
+      bio={vjBio}
+    />
+  </div>
+</Layout>
+
+<script>
+  const toggleBtns = document.querySelectorAll<HTMLButtonElement>('.mobile-toggle__btn');
+  const container = document.querySelector<HTMLElement>('.split-container');
+
+  toggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panelSide = btn.dataset.panel!;
+      toggleBtns.forEach(b => {
+        b.classList.remove('mobile-toggle__btn--active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('mobile-toggle__btn--active');
+      btn.setAttribute('aria-selected', 'true');
+      if (container) container.dataset.active = panelSide;
+    });
+  });
+</script>

@@ -1,0 +1,59 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+function formatDate(dateStr: string) {
+  if (dateStr.startsWith("TKTK")) return dateStr;
+  // Year-only: "2018"
+  if (/^\d{4}$/.test(dateStr)) return dateStr;
+  // Year range: "2017–2019" or "2017-2019"
+  if (/^\d{4}[-–]\d{4}$/.test(dateStr)) return dateStr.replace("-", "–");
+  // Full date: "2019-10-09"
+  const d = new Date(dateStr + "T12:00:00");
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}
+---
+
+<div class="project-item">
+  <div class="project-date">{formatDate(project.date)}</div>
+  <a href={project.url} class="project-headline">{project.headline}</a>
+  {
+    project.images && project.images.length > 0 ? (
+      <div class="project-screenshots">
+        {project.images.map((src, i) => (
+          <img
+            src={src}
+            alt={`${project.headline} screenshot ${i + 1}`}
+            class="project-screenshots__img"
+            style={`--i: ${i}`}
+          />
+        ))}
+      </div>
+      <p class="project-caption" set:html={project.description} />
+    ) : project.video ? (
+      <div class="project-thumb">
+        <a href={project.url}>
+          <video autoplay muted loop poster={project.video + ".png"}>
+            <source src={project.video + ".webm"} type="video/webm" />
+            <source src={project.video + ".mp4"} type="video/mp4" />
+          </video>
+        </a>
+        <p class="project-caption" set:html={project.description} />
+      </div>
+    ) : project.img ? (
+      <div class="project-thumb">
+        <a href={project.url}>
+          <img src={project.img} alt={project.headline} />
+        </a>
+        <p class="project-caption" set:html={project.description} />
+      </div>
+    ) : (
+      <p class="project-caption" set:html={project.description} />
+    )
+  }
+</div>

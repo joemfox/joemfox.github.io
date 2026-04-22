@@ -1,0 +1,25 @@
+---
+import type { Project } from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  title: string;
+  side: "left" | "right";
+  projects: Project[];
+  bio: string;
+}
+
+const { title, side, projects, bio } = Astro.props;
+---
+
+<section class={`panel panel--${side}`} data-side={side}>
+  <div class="panel__title-wrap">
+    <h2 class="panel__title">{title}</h2>
+  </div>
+  <div class="panel__inner">
+    <p class="panel__bio" set:html={bio} />
+    <div class="panel__projects">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </div>
+</section>
