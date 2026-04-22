@@ -236,16 +236,17 @@ export const fullStackProjects: Project[] = [
     date: "2026",
   },
   {
+    headline: "CMS migration at The Washington Post",
+    description:
+      "Led the migration effort from the interactive stories side when the Post moved to a new CMS. Handled API changes, built a backwards-compatibility layer to shield in-progress interactives from breaking changes, and coordinated closely with main engineering throughout so designers and developers working on stories were never interrupted.",
+    url: "https://www.washingtonpost.com/",
+    date: "2025-2026",
+  },
+  {
     headline: "Interactives infrastructure at The Washington Post",
     description:
       "Built and maintained the framework powering interactive storytelling across the Post's design and graphics desks, enabling ambitious immersive stories. Developed a local GUI for project management, and led the effort to package reusable components (charts, UI elements, scrollytelling) shared across the team.",
     url: "https://www.washingtonpost.com/",
     date: "2021-2026",
   },
-  {
-    headline: "CMS migration at The Washington Post",
-    description:
-      "Led the migration effort from the interactive stories side when the Post moved to a new CMS. Handled API changes, built a backwards-compatibility layer to shield in-progress interactives from breaking changes, and coordinated closely with main engineering throughout so designers and developers working on stories were never interrupted.",
-    url: "https://www.washingtonpost.com/",
-    date: "2025-2026",
-  },]
+]
